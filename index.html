@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gesture Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- NOTE: the spec asks for a hidden video. display:none is used via the hidden attribute;
+       Chrome and Firefox keep decoding such a video, Safari may need it visible. -->
+  <video id="cam" autoplay playsinline muted hidden></video>
+  <canvas id="stage"></canvas>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-box"><div id="overlay-text">loading…</div></div>
+  </div>
+
+  <div id="error" class="overlay error" hidden>
+    <div class="overlay-box">
+      <h2 id="error-title">Error</h2>
+      <p id="error-text"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <aside id="panel" class="panel"></aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
