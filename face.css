@@ -1,0 +1,161 @@
+/* Face Lab only. Shared look (panel, meters, log, toast) comes from styles.css. */
+
+.lab-nav {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(10, 12, 20, 0.7);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-decoration: none;
+}
+.lab-nav:hover { border-color: rgba(34, 211, 238, 0.45); }
+
+/* Buttons */
+.btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: 12px var(--font);
+  cursor: pointer;
+}
+.btn:hover { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.45); }
+.btn.small-btn { padding: 2px 8px; font-size: 11px; }
+.btnrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+/* Centered meter for yaw / pitch / roll (-45..45 degrees) */
+.cmeter { position: relative; }
+.cmeter .cbar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0ea5e9, var(--accent));
+  transition: left 80ms linear, width 80ms linear;
+}
+.cmeter .cmid {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Gaze box: 120 x 70 px with a dot at (gx, gy) */
+.gazebox {
+  position: relative;
+  width: 120px;
+  height: 70px;
+  margin: 6px 0 8px auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+.gazebox::before,
+.gazebox::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.12);
+}
+.gazebox::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.gazebox::after { top: 50%; left: 0; right: 0; height: 1px; }
+.gazedot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  transition: left 60ms linear, top 60ms linear;
+}
+
+/* Hands rows */
+.hand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+.hand-row .fname { width: 44px; }
+.hand-row .mono { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Expression */
+.expr-big {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 6px;
+}
+.expr-emoji { font-size: 40px; line-height: 1; }
+.expr-name {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Blendshape list */
+.blend-list { max-height: 420px; overflow-y: auto; }
+.brow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 11px;
+}
+.brow[hidden] { display: none; }
+.brow .bname {
+  width: 150px;
+  flex: none;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.brow .meter { height: 5px; min-width: 40px; }
+.brow .v { width: 34px; text-align: right; color: var(--muted); }
+.face-note { margin-top: 6px; }
+
+/* Log sources: Face, Combo, muted lines */
+.log-entry.face .log-hand { color: #a78bfa; }
+.log-entry.combo .log-hand { color: #f472b6; }
+.log-entry.muted,
+.log-entry.muted .log-type { color: var(--muted); font-style: italic; }
+
+/* Toast for combos is bigger */
+.toast.combo {
+  font-size: 34px;
+  padding: 12px 28px;
+  border-color: rgba(244, 114, 182, 0.6);
+}
+
+/* Settings select */
+.setting select {
+  margin-left: auto;
+  background: #111827;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 11px var(--mono);
+  padding: 2px 4px;
+}
+
+/* Two-face mode: panel sections are greyed out and frozen */
+.panel.two-face .live {
+  opacity: 0.35;
+  filter: grayscale(1);
+  pointer-events: none;
+}
