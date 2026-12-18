@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Right Hand Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hud {
+      position: fixed; top: 12px; right: 12px; z-index: 40; width: 260px;
+      padding: 12px 14px; border-radius: 12px;
+      background: rgba(10, 12, 20, 0.75); border: 1px solid var(--line);
+      font: 12px var(--mono); color: var(--text);
+    }
+    .hud .row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+    .hud .row span { color: var(--muted); }
+    .hud hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+    .nav {
+      position: fixed; top: 12px; left: 12px; z-index: 60; display: flex; gap: 8px;
+    }
+    .nav a {
+      padding: 5px 12px; border-radius: 999px; background: rgba(10, 12, 20, 0.7);
+      border: 1px solid var(--line); color: var(--accent); font: 12px var(--mono); text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <video id="cam" autoplay playsinline muted hidden></video>
+  <canvas id="stage"></canvas>
+  <nav class="nav"><a href="index.html">← Gesture lab</a><a href="face.html">Face lab</a></nav>
+  <div id="hud" class="hud"></div>
+  <div id="overlay" class="overlay" hidden><div class="overlay-box">loading…</div></div>
+  <script type="module" src="js/right/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* Hand Lab only. Shared look (panel, meters, log, toast) comes from styles.css. */
+
+.lab-nav {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(10, 12, 20, 0.7);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-decoration: none;
+}
+.lab-nav:hover { border-color: rgba(34, 211, 238, 0.45); }
+
+/* Buttons */
+.btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: 12px var(--font);
+  cursor: pointer;
+}
+.btn:hover { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.45); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btnrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+/* Big facing readout per hand */
+.facing-big {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0 6px;
+}
+.facing-emoji { font-size: 24px; line-height: 1; }
+.facing-name {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+.facing-name.facing-palm { color: #34d399; }
+.facing-name.facing-back { color: #fbbf24; }
+.facing-name.facing-edge { color: #9ca3af; }
+.facing-angle { color: var(--muted); font-size: 12px; }
+
+/* Pinch chips */
+.chip.on { background: rgba(34, 211, 238, 0.2); color: var(--accent); }
+.chip.off { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+.prow .mono.small.v { width: 34px; text-align: right; }
+
+/* Recorder label indicator */
+.label-on { color: #f87171; font-weight: 700; }

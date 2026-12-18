@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hand Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hands.css">
+</head>
+<body>
+  <!-- NOTE: hidden video, same approach as index.html. Chrome and Firefox keep decoding it. -->
+  <video id="cam" autoplay playsinline muted hidden></video>
+  <canvas id="stage"></canvas>
+
+  <a class="lab-nav" href="index.html">← Gesture Lab</a>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-box"><div id="overlay-text">loading…</div></div>
+  </div>
+
+  <div id="error" class="overlay error" hidden>
+    <div class="overlay-box">
+      <h2 id="error-title">Error</h2>
+      <p id="error-text"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <aside id="panel" class="panel"></aside>
+
+  <script type="module" src="js/hands/main.js"></script>
+</body>
+</html>
